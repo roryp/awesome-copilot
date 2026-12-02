@@ -69,7 +69,7 @@ Don't click **Apply** yet: run 2 must start from the same code as run 1.
 
 Now run the same task again, with one setting changed.
 
-Start another new session in **Worktree** mode. If you used Fusion for run 1, choose Fusion **Max**. If you used a single model, keep that model and choose **Max**, or pick a second model at the same effort level. Send the same prompt, and record its numbers. With Fusion, Max can cost tens of AI credits, even for this small task: one test run cost 77.8, about 96 times as much as Standard. If the **Agent Debug Logs** tab still shows run 1, click **Agent Debug Logs** at the top of the tab to go back to the list of sessions, and pick the newest.
+Start another new session in **Worktree** mode. If you used Fusion for run 1, choose Fusion **Max**. If you used a single model, keep that model and choose **Max**, or pick a second model at the same effort level. Send the same prompt, and record its numbers. With Fusion, Max can cost tens of AI credits, even for this small task, roughly 40 to 100 times as much as Standard. If the **Agent Debug Logs** tab still shows run 1, click **Agent Debug Logs** at the top of the tab to go back to the list of sessions, and pick the newest.
 
 ## 4. Keep the higher-effort run
 

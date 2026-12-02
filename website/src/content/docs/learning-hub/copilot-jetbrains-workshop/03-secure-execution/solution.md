@@ -77,7 +77,7 @@ Then check which tool ran the price checker. In Chat, its step must say **Ran**,
 
 It worked only if all four are true: the session has the **Sandbox** label, Copilot's own command tool ran the price checker, it printed `Checked 6 prices: OK`, and it couldn't read `canary.txt` at the same path as in step 1, where the file is (a different path means Copilot changed `user.home`). That shows that this command ran in the sandbox. It doesn't prove that every tool is contained: IntelliJ's MCP server, for one, runs outside it.
 
-On Linux, a working sandbox looks the same, except the failure is a `NoSuchFileException` instead of `AccessDeniedException`. If the run itself fails, with no `OK` line, use the [cloud sandbox](#4-try-the-cloud-sandbox-optional) instead.
+On Linux, a working sandbox looks the same, except the failure is a `NoSuchFileException` instead of `AccessDeniedException`. If the sandbox fails to start because it can't read a tool folder, such as `/usr/local/share/corepack`, try this in Settings → GitHub Copilot → Sandbox: untick **Allow developer tool access**, and under **Filesystem permissions**, click **+** and add your JDK folder as **Read-only**. Then, in a new session, send the prompt again, with the full path to `java`. If the run itself still fails, with no `OK` line, use the [cloud sandbox](#4-try-the-cloud-sandbox-optional) instead.
 
 Sandboxed commands can use the project folder and developer tools such as Java, but not the rest of your home folder. If Copilot asks to run something outside the sandbox, choose **Reject**. That request is a bypass: approving it gives the command all of your access again.
 
@@ -128,7 +128,7 @@ The cloud sandbox is in preview. In the row under the chat box, change **This co
 
 Leave your computer as you found it. Delete the `.trail-store` folder from your home folder. If you copied `managed-settings.json`, delete it, and restart IntelliJ.
 
-Then, in Settings → GitHub Copilot → Sandbox, turn off **Enable Sandbox by default for new Copilot sessions**. In the sandbox, Copilot can't run the Maven builds of the other lessons.
+Then, in Settings → GitHub Copilot → Sandbox, turn off **Enable Sandbox by default for new Copilot sessions**. In the sandbox, Copilot can't run the Maven builds of the other lessons. If you changed **Allow developer tool access** or **Filesystem permissions** there, change them back.
 
 ## What you used
 

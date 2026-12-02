@@ -35,7 +35,7 @@ Copilot can only use the tools it's given. IntelliJ offers its tools through its
 
 In Settings → AI → MCP Server, select **Enable MCP Server**. IntelliJ asks you to confirm, in an **Enable MCP Server?** dialog: click **Enable**, and then **OK**. If Settings has no **AI** page, search Settings for MCP Server. Copilot can now use IntelliJ's tools. In **Customizations**, at the top of Chat, **MCP Servers** lists **IntelliJ IDEA MCP Server** as **Running**. It can show **Error** until you restart it: click **⋯** next to it, and choose **Restart Server**. If it still shows **Error**, restart IntelliJ.
 
-![Settings, MCP Server, with Enable MCP Server selected](/images/learning-hub/copilot-jetbrains-workshop/02-tooling/mcp-server-setting.png)
+![Settings, AI, MCP Server, with the Enable MCP Server? confirmation](/images/learning-hub/copilot-jetbrains-workshop/02-tooling/mcp-server-setting.png)
 
 ![Customizations, MCP Servers, with IntelliJ IDEA MCP Server running](/images/learning-hub/copilot-jetbrains-workshop/02-tooling/mcp-servers.png)
 
