@@ -36,7 +36,7 @@ Models read and write text in tokens, which are small pieces of words. Copilot d
 
 ### Copilot Fusion
 
-With Fusion, you don't pick a model. You pick an effort level, and Copilot picks the models, and how to use them: one model for a task, or one that drafts and others that check its work. The Fusion picker shows **Standard**, **High** and **Max**. In this lesson, if you have Fusion, compare Standard and Max. Max can use stronger models, and more than one per task, so it usually costs more: even for this small task, it can cost tens of AI credits, roughly 40 to 100 times as much as Standard. Turn on **Fusion** in the model picker, in the chat box.
+With Fusion, you don't pick a model. You pick an effort level, and Copilot picks the models, and how to use them: one model for a task, or one that drafts and others that check its work. The Fusion picker shows **Standard**, **High** and **Max**. In this lesson, if you have Fusion, compare Standard and Max. Max can use stronger models, and more than one per task, so it usually costs more: even for this small task, it can cost tens of AI credits, up to about 100 times as much as Standard. Turn on **Fusion** in the model picker, in the chat box.
 
 Fusion is still rolling out, and it isn't in every plan. If it isn't in yours, leave it off, or turn it off. Pick a model, and compare it at two effort levels, such as **Medium** and **Max**, or compare two models at the same effort level. The per-model effort picker offers **Low**, **Medium**, **High**, **Extra High** and **Max**: a higher level lets the model reason for longer before it answers, which uses more tokens. See [About GitHub Copilot Fusion](https://docs.github.com/en/copilot/concepts/models/copilot-fusion).
 
