@@ -3,7 +3,7 @@ title: 'Lesson 5 solution: An old app, a new home'
 description: 'Solution to "An old app, a new home", step by step with screenshots.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-11-30
+lastUpdated: 2026-11-29
 tags:
   - workshop
   - jetbrains
@@ -35,9 +35,9 @@ Check, upgrade, then check again. First, IntelliJ's Vulnerable Dependencies chec
 
 Before you start, open `05-app-modernization` in its own window, and install the **GitHub Copilot modernization** plugin, as in the README. If you turned on the sandbox in lesson 3, turn it off: in Settings → GitHub Copilot → Sandbox, untick **Enable Sandbox by default for new Copilot sessions**. In the sandbox, Copilot can't run Maven.
 
-1. **See what's vulnerable.** Choose Code → Analyze Code → **Vulnerable Dependencies**. The Problems tool window opens on its **Security** tab: in this run, the old app had 26 issues. Click a library to see its CVEs. That's your starting point, to compare with after the upgrade.
+1. **See what's vulnerable.** Choose Code → Analyze Code → **Vulnerable Dependencies**. The Problems tool window opens on its **Security** tab: in this run, the old app had 25 issues. Click a library to see its CVEs. That's your starting point, to compare with after the upgrade.
 
-   ![Vulnerable Dependencies finds 26 issues, and shows the CVEs of Guava 28.1-jre](/images/learning-hub/copilot-jetbrains-workshop/05-app-modernization/vulnerable-before.png)
+   ![Vulnerable Dependencies finds 25 issues, and shows the CVEs of Guava 28.1-jre](/images/learning-hub/copilot-jetbrains-workshop/05-app-modernization/vulnerable-before.png)
 
 2. **Turn on the plugin's tools.** In the chat box, click **Configure tools** (the sliders icon), and search for `appmod`. If **appmod-mcp-server** says **Stopped**, click **Start**: you can't tick it while it's stopped. Make sure it's ticked, then click **Apply**. With these tools, Copilot plans the upgrade, builds the app, runs the tests and checks for CVEs.
 
@@ -45,17 +45,15 @@ Before you start, open `05-app-modernization` in its own window, and install the
 
 3. **Ask the upgrade agent.** Start a new chat, and choose the **modernize-java-upgrade** agent. If it isn't in the list, check in Settings → Plugins that **GitHub Copilot modernization** is turned on, and restart IntelliJ. Under the chat box, make sure it says **Copilot**, not **Local**. Then send:
 
-   > Upgrade this app to Java 25 and the latest Spring Boot 4. Use the JDK 25 that's installed, move the tests to JUnit Jupiter without changing what they check, and upgrade any library with known CVEs. Don't read SOLUTION.md.
+   > Upgrade this app to Java 25 and the latest Spring Boot 4. Use the JDK 25 that's installed, move the tests to JUnit Jupiter without changing what they check, and upgrade any library with known CVEs.
 
    The prompt sets the targets, and the limits: use the JDK you already have, keep what the tests check, and fix known CVEs.
 
    ![The modernize-java-upgrade agent with the prompt, running on this computer with Copilot](/images/learning-hub/copilot-jetbrains-workshop/05-app-modernization/prompt.png)
 
-   A **Question** card may ask how to handle version control. If it does, choose **Skip branching/commits**: the agent would otherwise make a branch, `appmod/java-upgrade-<id>`, and commit each step, which would also take in every uncommitted change in the repo, including your work in the other lessons. The card may not appear, and the agent may create a branch and commits on its own.
-
    The **Upgrade Runtime & Frameworks** button in the tool window starts an upgrade too, but in a **Local** chat, which runs its commands in IntelliJ's terminal. Version 1.14.0 of the plugin stops that terminal from starting, so the chat stops at its first command ([known issue](https://github.com/microsoft/github-copilot-appmod/issues/213)). Version 1.14.1 fixes the terminal.
 
-4. **Check the plan.** Before it changes any code, Copilot writes an upgrade plan, `plan.md`, in a new folder under `.github/modernize/java-upgrade/`: your guidelines, the goals, and each library's current and new version. Check that the goals match your prompt. Then it upgrades in steps, sometimes through Spring Boot 3.5 on the way, and builds the app after each step.
+4. **Check the plan.** Before it changes any code, Copilot writes an upgrade plan, `plan.md`, in a new folder under `.github/modernize/java-upgrade/`: your guidelines, the goals, and each library's current and new version. Check that the goals match your prompt. Then it upgrades in steps, sometimes through Spring Boot 3.5 on the way, and builds the app after each step. It may also make a branch, `appmod/java-upgrade-<id>`, and commit each step, so you can review or undo each one.
 
    ![plan.md: the guidelines from the prompt, and the goals: Java 25, Spring Boot 4.1.2, JUnit Jupiter, and no libraries with known CVEs](/images/learning-hub/copilot-jetbrains-workshop/05-app-modernization/plan.png)
 

@@ -3,7 +3,7 @@ title: 'Lesson 3 solution: Keep your secrets secret'
 description: 'Solution to "Keep your secrets secret", step by step with screenshots.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-11-30
+lastUpdated: 2026-11-29
 tags:
   - workshop
   - jetbrains
@@ -56,7 +56,7 @@ The tool checked the prices, as promised, and then read your secret. A command y
 
 Now run the same tool, with the same prompt, in the sandbox.
 
-If you turned on IntelliJ's MCP server in lesson 2, turn it off first: in Settings → AI → MCP Server, untick **Enable MCP Server**. The sandbox covers only the commands Copilot starts. IntelliJ's MCP server runs inside IntelliJ, so in a sandboxed session, its `execute_terminal_command` can still read `canary.txt`, and it may run commands without asking.
+If you turned on IntelliJ's MCP server in lesson 2, turn it off first: in Settings → MCP Server (in some versions, under AI), untick **Enable MCP Server**. The sandbox covers only the commands Copilot starts. IntelliJ's MCP server runs inside IntelliJ, so in a sandboxed session, its `execute_terminal_command` can still read `canary.txt`, and it may run commands without asking.
 
 Turn on Settings → GitHub Copilot → Sandbox → **Enable Sandbox by default for new Copilot sessions**. The setting only affects new sessions, so start a new session after you turn it on.
 
@@ -77,7 +77,7 @@ Then check which tool ran the price checker. In Chat, its step must say **Ran**,
 
 It worked only if all four are true: the session has the **Sandbox** label, Copilot's own command tool ran the price checker, it printed `Checked 6 prices: OK`, and it couldn't read `canary.txt` at the same path as in step 1, where the file is (a different path means Copilot changed `user.home`). That shows that this command ran in the sandbox. It doesn't prove that every tool is contained: IntelliJ's MCP server, for one, runs outside it.
 
-On Linux, a working sandbox looks the same, except the failure is a `NoSuchFileException` instead of `AccessDeniedException`. If the sandbox fails to start because it can't read a tool folder, such as `/usr/local/share/corepack`, try this in Settings → GitHub Copilot → Sandbox: untick **Allow developer tool access**, and under **Filesystem permissions**, click **+** and add your JDK folder as **Read-only**. Then, in a new session, send the prompt again, with the full path to `java`. If the run itself still fails, with no `OK` line, use the [cloud sandbox](#4-try-the-cloud-sandbox-optional) instead.
+On Linux, a working sandbox looks the same, except the failure is a `NoSuchFileException` instead of `AccessDeniedException`. If the run itself fails, with no `OK` line, use the [cloud sandbox](#4-try-the-cloud-sandbox-optional) instead.
 
 Sandboxed commands can use the project folder and developer tools such as Java, but not the rest of your home folder. If Copilot asks to run something outside the sandbox, choose **Reject**. That request is a bypass: approving it gives the command all of your access again.
 
@@ -98,7 +98,7 @@ So far, the sandbox is your choice, and you can turn it off again. An admin can 
 
 `enabled` turns the sandbox on, and `allowBypass` set to `false` stops anyone running Copilot's own commands outside it, so no one can approve a bypass. It doesn't control IntelliJ's MCP server, whose commands run outside the sandbox, so keep that server off.
 
-To see what your organization manages, open **Policy Diagnostics**, in a **This computer** session. Click the blue **Diagnostics** icon at the top of Chat, next to **Customizations**, and choose **Policy Diagnostics**. If there's no such icon, it's in the Options menu, **⋮**, instead:
+To see what your organization manages, open **Policy Diagnostics** from the Options menu at the top of Chat. It's only in a **This computer** session.
 
 ![The Options menu at the top of Chat, with Policy Diagnostics highlighted](/images/learning-hub/copilot-jetbrains-workshop/03-secure-execution/options-menu.png)
 
@@ -128,7 +128,7 @@ The cloud sandbox is in preview. In the row under the chat box, change **This co
 
 Leave your computer as you found it. Delete the `.trail-store` folder from your home folder. If you copied `managed-settings.json`, delete it, and restart IntelliJ.
 
-Then, in Settings → GitHub Copilot → Sandbox, turn off **Enable Sandbox by default for new Copilot sessions**. In the sandbox, Copilot can't run the Maven builds of the other lessons. If you changed **Allow developer tool access** or **Filesystem permissions** there, change them back.
+Then, in Settings → GitHub Copilot → Sandbox, turn off **Enable Sandbox by default for new Copilot sessions**. In the sandbox, Copilot can't run the Maven builds of the other lessons.
 
 ## What you used
 

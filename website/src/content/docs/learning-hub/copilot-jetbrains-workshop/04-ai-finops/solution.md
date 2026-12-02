@@ -3,7 +3,7 @@ title: 'Lesson 4 solution: What does a task cost?'
 description: 'Solution to "What does a task cost?", step by step with screenshots.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-11-30
+lastUpdated: 2026-11-29
 tags:
   - workshop
   - jetbrains
@@ -31,7 +31,7 @@ Run the task twice, each time in a new worktree session: first at Standard, then
 
 ## 1. Run 1: Standard effort
 
-Run 1 is your baseline: the task at everyday effort. Each run starts in a new worktree, from your last commit, so both start from the same code. If an **Uncommitted Changes** card appears when you send the prompt, click the arrow next to **Copy Changes**, and choose **Skip Changes**. Don't choose **Move Changes**: it moves your uncommitted changes, such as your numbers in `cost-report.md`, out of your project and into the worktree.
+Run 1 is your baseline: the task at everyday effort. Each run starts in a new worktree, from your last commit, so both start from the same code. If an **Uncommitted Changes** card appears when you send the prompt, click the arrow next to **Copy Changes**, and choose **Skip Changes**.
 
 If you turned on the sandbox in lesson 3, turn it off first: in Settings → GitHub Copilot → Sandbox, untick **Enable Sandbox by default for new Copilot sessions**. In the sandbox, Copilot can't run Maven, so it can't run the tests.
 
@@ -53,7 +53,7 @@ If you turned on the sandbox in lesson 3, turn it off first: in Settings → Git
 
 Copilot's answer shows what it built. The agent debug logs show what it used.
 
-When Copilot is done, open **Agent Debug Logs**: click the blue **Diagnostics** icon at the top of Chat, next to **Customizations**, or, if there's no such icon, the Options menu (**⋮**). The logs open in an editor tab: pick the newest session. Copy these numbers from its **Summary** into [cost-report.md](https://github.com/github/copilot-jetbrains-workshop/blob/main/04-ai-finops/cost-report.md): **Model Turns**, **Tool Calls**, **Total Tokens** and **Copilot Usage (AIC)**.
+When Copilot is done, open **Agent Debug Logs** from the Options menu at the top of Chat, and pick the newest session. Copy these numbers from its **Summary** into [cost-report.md](https://github.com/github/copilot-jetbrains-workshop/blob/main/04-ai-finops/cost-report.md): **Model Turns**, **Tool Calls**, **Total Tokens** and **Copilot Usage (AIC)**.
 
 Below Copilot's answer, the chat footer shows **Credits**. That's the same unit as **Copilot Usage (AIC)**: AI credits.
 
@@ -69,19 +69,17 @@ Don't click **Apply** yet: run 2 must start from the same code as run 1.
 
 Now run the same task again, with one setting changed.
 
-Start another new session in **Worktree** mode. If you used Fusion for run 1, choose Fusion **Max**. If you used a single model, keep that model and choose **Max**, or pick a second model at the same effort level. Send the same prompt, and record its numbers. With Fusion, Max can cost tens of AI credits, even for this small task, roughly 40 to 100 times as much as Standard. If the **Agent Debug Logs** tab still shows run 1, click **Agent Debug Logs** at the top of the tab to go back to the list of sessions, and pick the newest.
+Start another new session in **Worktree** mode. If you used Fusion for run 1, choose Fusion **Max**. If you used a single model, keep that model and choose **Max**, or pick a second model at the same effort level. Send the same prompt, and record its numbers. With Fusion, Max can cost tens of AI credits, even for this small task. If the **Agent Debug Logs** tab still shows run 1, click **Agent Debug Logs** at the top of the tab to go back to the list of sessions, and pick the newest.
 
 ## 4. Keep the higher-effort run
 
 With both runs recorded, you can choose which code to keep, and bring it into your project.
 
-Open the Max session (or your higher-effort session). Above the chat box, it lists every file it changed, such as a new controller and `Catalog.java`. If the list is closed, click **Files Changed** to open it. Check it before you apply: Copilot should only change files in `src/main`, but in one test run, Max also edited this lesson's README. Click **Apply** to copy them all into your project. There's no confirmation: the list just closes. Don't apply the first run.
+Open the Max session (or your higher-effort session). Above the chat box, it lists every file it changed, such as a new controller and `Catalog.java`. Click **Apply** to copy them all into your project. There's no confirmation: the list just closes. Don't apply the first run.
 
 ![A Fusion Max run that changed two files, Catalog.java and ProductController.java, with Undo All and Apply](/images/learning-hub/copilot-jetbrains-workshop/04-ai-finops/apply.png)
 
 *Copilot's changes vary from run to run, so your file names might differ.*
-
-If Copilot changed a file outside `src/main`, roll it back: in the **Commit** tool window, right-click it, and choose **Rollback**.
 
 Then run `./mvnw -B -ntp verify` again, or click the green run icon next to `ApiTests`. The tests pass.
 
