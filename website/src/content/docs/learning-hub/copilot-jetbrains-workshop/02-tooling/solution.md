@@ -3,7 +3,7 @@ title: 'Lesson 2 solution: Free jackets'
 description: 'Solution to "Free jackets", step by step with screenshots.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-11-29
+lastUpdated: 2026-11-30
 tags:
   - workshop
   - jetbrains
@@ -33,9 +33,9 @@ The agent can only debug once IntelliJ's tools are on and the agent exists, so s
 
 Copilot can only use the tools it's given. IntelliJ offers its tools through its MCP server, so turn that on first.
 
-In Settings → MCP Server (in some versions, under AI), select **Enable MCP Server**, and click **OK**. If you don't see it, search Settings for MCP Server. Copilot can now use IntelliJ's tools. In **Customizations**, at the top of Chat, **MCP Servers** lists **IntelliJ IDEA MCP Server** as **Running**. If it shows **Error**, restart IntelliJ.
+In Settings → AI → MCP Server, select **Enable MCP Server**. IntelliJ asks you to confirm, in an **Enable MCP Server?** dialog: click **Enable**, and then **OK**. If Settings has no **AI** page, search Settings for MCP Server. Copilot can now use IntelliJ's tools. In **Customizations**, at the top of Chat, **MCP Servers** lists **IntelliJ IDEA MCP Server** as **Running**. It can show **Error** until you restart it: click **⋯** next to it, and choose **Restart Server**. If it still shows **Error**, restart IntelliJ.
 
-![Settings, MCP Server (in some versions, under AI), with Enable MCP Server selected](/images/learning-hub/copilot-jetbrains-workshop/02-tooling/mcp-server-setting.png)
+![Settings, AI, MCP Server, with the Enable MCP Server? confirmation](/images/learning-hub/copilot-jetbrains-workshop/02-tooling/mcp-server-setting.png)
 
 ![Customizations, MCP Servers, with IntelliJ IDEA MCP Server running](/images/learning-hub/copilot-jetbrains-workshop/02-tooling/mcp-servers.png)
 
@@ -142,7 +142,7 @@ The tests check the page's HTML. To see the new prices the way a shopper does, l
 
 Browser use is a preview. It needs Node.js 22 or later, and Chrome or Edge with the [GitHub Copilot](https://chromewebstore.google.com/detail/github-copilot/hblomdgalaelcilcdepgohfcogjiijhe) browser extension. GitHub's guide, [Using GitHub Copilot in your IDE to interact with your browser](https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/use-copilot-agents/browser-use), covers JetBrains IDEs. In short:
 
-1. In Settings → GitHub Copilot → General, check that **Send usage telemetry** is on. Previews such as browser use reach you through experiments, which are off without telemetry. If you turn it on, click **OK**, and restart IntelliJ: choose Help → Find Action, type `Restart IDE`, and press Enter. If Settings has **Enable Browser Use** (search Settings for Browser Use), turn that on too.
+1. In Settings → GitHub Copilot → General, check that **Send usage telemetry** is on. Previews such as browser use reach you through experiments, which are off without telemetry. If you turn it on, click **OK**, and restart IntelliJ: choose Help → Find Action, type `Restart IDE`, and press Enter.
 2. Open Chrome or Edge, the one with the extension, and leave it open. Copilot can only use a browser that's running.
 3. In a new session, type `/browser-use` in the chat box. If the list shows `/skill:browser-use`, you have browser use. Clear the chat box. If it's still missing, open **Customizations** at the top of Chat, check that **browser-use** is ticked under **Plugins**, and start a new session.
 
@@ -163,7 +163,7 @@ Stop the store with **Ctrl+C** when you're done.
 
 ## 6. Turn off IntelliJ's MCP server
 
-You're done with IntelliJ's tools, so turn them off. In Settings → MCP Server (in some versions, under AI), untick **Enable MCP Server**. It runs inside IntelliJ, so its tools run outside the sandbox you'll meet in lesson 3.
+You're done with IntelliJ's tools, so turn them off. In Settings → AI → MCP Server, untick **Enable MCP Server**, and click **OK**. It runs inside IntelliJ, so its tools run outside the sandbox you'll meet in lesson 3.
 
 ## What you used
 
