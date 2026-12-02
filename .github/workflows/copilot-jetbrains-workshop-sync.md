@@ -30,6 +30,8 @@ steps:
     env:
       GH_TOKEN: ${{ github.token }}
     run: |
+        # Actions runs this with bash -e. Every failure is handled below, and the helper's --check exits 1 for differences.
+        set +e
         set -uo pipefail
         helper=.github/scripts/content-sync/copilot-jetbrains-workshop-sync.mjs
         tests=.github/scripts/content-sync/copilot-jetbrains-workshop-sync.test.mjs
