@@ -221,6 +221,9 @@ title and body below. Never open a second sync PR: if a call fails, call
 `noop` with the error.
 
 Title: `[bot] Sync Copilot JetBrains Workshop to <first 7 characters of inspectedSha> 🤖🤖🤖`.
+Pass this exact title, prefix included, to `create_pull_request` and to
+`update_pull_request`. Don't shorten it: `create_pull_request` won't add the
+prefix twice, and `update_pull_request` doesn't add it at all.
 
 Body: follow `.github/pull_request_template.md`, and tick only what's true.
 Under **Type of Contribution**, tick **Other** and write "Learning Hub content
