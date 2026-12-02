@@ -3,7 +3,7 @@ title: 'Lesson 4: AI FinOps'
 description: 'Copilot Fusion, agent debug logs, OpenTelemetry'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-11-29
+lastUpdated: 2026-11-30
 tags:
   - workshop
   - jetbrains
@@ -36,13 +36,13 @@ Models read and write text in tokens, which are small pieces of words. Copilot d
 
 ### Copilot Fusion
 
-With Fusion, you don't pick a model. You pick an effort level, and Copilot picks the models, and how to use them: one model for a task, or one that drafts and others that check its work. The Fusion picker shows **Standard**, **High** and **Max**. In this lesson, if you have Fusion, compare Standard and Max. Max can use stronger models, and more than one per task, so it usually costs more: even for this small task, it can cost tens of AI credits. Turn on **Fusion** in the model picker, in the chat box.
+With Fusion, you don't pick a model. You pick an effort level, and Copilot picks the models, and how to use them: one model for a task, or one that drafts and others that check its work. The Fusion picker shows **Standard**, **High** and **Max**. In this lesson, if you have Fusion, compare Standard and Max. Max can use stronger models, and more than one per task, so it usually costs more: even for this small task, it can cost tens of AI credits, roughly 40 to 100 times as much as Standard. Turn on **Fusion** in the model picker, in the chat box.
 
 Fusion is still rolling out, and it isn't in every plan. If it isn't in yours, leave it off, or turn it off. Pick a model, and compare it at two effort levels, such as **Medium** and **Max**, or compare two models at the same effort level. The per-model effort picker offers **Low**, **Medium**, **High**, **Extra High** and **Max**: a higher level lets the model reason for longer before it answers, which uses more tokens. See [About GitHub Copilot Fusion](https://docs.github.com/en/copilot/concepts/models/copilot-fusion).
 
 ### Agent debug logs
 
-Agent debug logs show what each session used: its model turns, tool calls, tokens and AI credits. Open them from the Options menu at the top of Chat, and copy these fields from the **Summary** into [cost-report.md](https://github.com/github/copilot-jetbrains-workshop/blob/main/04-ai-finops/cost-report.md): **Model Turns**, **Tool Calls**, **Total Tokens** and **Copilot Usage (AIC)**.
+Agent debug logs show what each session used: its model turns, tool calls, tokens and AI credits. Open them from the blue **Diagnostics** icon at the top of Chat, next to **Customizations**, or, if there's no such icon, from the Options menu (**⋮**). They open in an editor tab. Copy these fields from the **Summary** into [cost-report.md](https://github.com/github/copilot-jetbrains-workshop/blob/main/04-ai-finops/cost-report.md): **Model Turns**, **Tool Calls**, **Total Tokens** and **Copilot Usage (AIC)**.
 
 ![A session's Summary in Agent Debug Logs: 9 model turns, 14 tool calls, 381,667 total tokens and 0.91 AIC](/images/learning-hub/copilot-jetbrains-workshop/04-ai-finops/debug-logs.png)
 
@@ -84,9 +84,9 @@ Write your own prompt: step 1 says what to ask for. Name the lesson's folder, `0
 
    </details>
 
-   If an **Uncommitted Changes** card appears, click the arrow next to **Copy Changes**, and choose **Skip Changes**: the worktree starts from your last commit.
+   If an **Uncommitted Changes** card appears, click the arrow next to **Copy Changes**: it offers **Move Changes**, **Skip Changes** and **Cancel**. Choose **Skip Changes**, so the worktree starts from your last commit.
 
-2. **Read its cost.** When Copilot is done, open **Agent Debug Logs** from the Options menu at the top of Chat, and pick the newest session.
+2. **Read its cost.** When Copilot is done, open **Agent Debug Logs** from the **Diagnostics** icon at the top of Chat, or, if there's no such icon, from the Options menu (**⋮**). The logs open in an editor tab: pick the newest session.
 
    ![The Options menu at the top of Chat, with Agent Debug Logs highlighted](/images/learning-hub/copilot-jetbrains-workshop/04-ai-finops/options-menu.png)
 
@@ -94,7 +94,7 @@ Write your own prompt: step 1 says what to ask for. Name the lesson's folder, `0
 
 3. **Run 2.** Start another new session, and check that it's in **Worktree** mode: it usually keeps the last session's choice. Choose Fusion **Max**, or the same model at **Max**. Send exactly the same prompt as in run 1, and if the **Uncommitted Changes** card appears, skip the changes again. When Copilot is done, copy its numbers too: in the **Agent Debug Logs** tab, go back to the list of sessions, and pick the newest. The **Summary** doesn't name the model: for the **Model** column, write the setting you chose, such as Fusion Max.
 
-4. **Apply run 2.** In the Max session, click **Apply**, above the chat box. There's no confirmation: the list of changed files just closes. Then run the tests again: they all pass.
+4. **Apply run 2.** In the Max session, check the changed files first: above the chat box, click **Files Changed** to list them. Copilot should only change files in `src/main`, such as a new controller. Then click **Apply**. There's no confirmation: the list of changed files just closes. If Copilot changed any other file, such as this README, roll that file back: in the **Commit** tool window, right-click it, and choose **Rollback**. Then run the tests again: they all pass.
 
 5. **Compare.** Which run used more **Copilot Usage (AIC)**, and why? Look at the model turns, tool calls and tokens. Max usually costs more, but not always.
 
